@@ -39,6 +39,10 @@ app.use('/api/admin',adminRoute)
 app.use('/api/employee',employeeRoute)
 app.use('/api/newbill',newBill)
 
+app.use("/", (req, res) => {
+  res.send("Backend is ready");
+});
+
 app.listen(port,()=>{
     console.log(`server is running on ${port}`)
     dbConn()
