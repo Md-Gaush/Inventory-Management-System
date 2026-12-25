@@ -20,12 +20,17 @@ const port =  process.env.PORT
 
 app.use(
     cors({
-      origin: [
-        "http://localhost:5173",
-        "https://inventory-management-system-gamma-eosin.vercel.app" ],
+      origin:"http://localhost:5173",
       credentials: true,
     })
   );
+
+  
+  // [
+  //   "http://localhost:5173",
+  //   "https://inventory-management-system-gamma-eosin.vercel.app" ],
+  
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser()); // ✅ REQUIRED

@@ -31,10 +31,10 @@ const Login = () => {
         { withCredentials: true }
       );
   
-      const user = res.data.user;
+      const user = res?.data?.data;
       dispatch(setUser(user));
       toast.success(res.data.message);
-  
+  console.log("login hua hai",res.data)
       // ✅ DIRECT REDIRECT (NO HOME REDIRECT)
       if (user.role === "ADMINISTRATOR") {
         navigate("/administrator");
@@ -42,6 +42,7 @@ const Login = () => {
         navigate("/dashboard");
       }
     } catch (error) {
+      console.log("login error",error.message)
       toast.error(error.response?.data?.message || "Login failed");
     }
   };

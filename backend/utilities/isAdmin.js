@@ -2,7 +2,7 @@ export const authorize = (permissionKey) => {
   return (req, res, next) => {
     try {
       const user = req.user;
-
+      console.log("user",user)
       if (!user) {
         return res.status(401).json({
           message: "Not authenticated",

@@ -3,6 +3,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
+axios.defaults.withCredentials = true;
 
 const useFetchTodaySale = () => {
   const { isAuthReady } = useSelector((state) => state.auth);
@@ -28,6 +29,7 @@ console.log("dekho today Sales",todaySale)
       setLoading((p) => ({ ...p, today: true }));
       const res = await axios.get(`${SALE_API}/today_sale`,{withCredentials:true});
       setTodaySale(res?.data?.totalQuantity || 0);
+      console.log("dekho today sale",res?.data)
     } catch (error) {
       toast.error(error?.response?.data?.message || "Failed to fetch today sale");
     } finally {
@@ -53,6 +55,8 @@ console.log("dekho today Sales",todaySale)
       const res = await axios.get(`${SALE_API}/weekly-sale`,{withCredentials:true});
       setWeeklySale(res?.data?.data || null);
       setWeekRange(res?.data?.week || null);
+      console.log("weakly sale",res?.data?.data)
+      console.log("weakly range",res?.data?.week )
     } catch (error) {
       toast.error(error?.response?.data?.message);
     } finally {

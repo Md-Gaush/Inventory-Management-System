@@ -1,36 +1,36 @@
-import jwt from 'jsonwebtoken'
+import jwt from "jsonwebtoken";
 
-export const isAuthenticate = async(req,res,next)=>{
- try {
-    const token = req.cookies.token
-    console.log("token",token)
-    if(!token){
-      return res.status(409).json({
-        message:"User Not Authenticate",
-        success:false
-      })
+export const isAuthenticate = (req, res, next) => {
+  try {
+    const token = req.cookies?.token;
+
+    console.log("Received Token:", !!token);
+
+    if (!token) {
+      return res.status(401).json({
+        message: "User Not Authenticated11",
+        success: false,
+      });
     }
-    const decode = await jwt.verify(token,process.env.SECRET_KEY)
-     if(!decode){
-        return res.status(409).json({
-            message:"Token Not Valid...",
-            success:false
-        })
-     }
-    //  req.id = decode.userId
+
+    const decode = jwt.verify(token, process.env.SECRET_KEY);
+
     req.user = {
       userId: decode.userId,
-      role: decode.role,   // 🔥 MUST ADD
+      role: decode.role,
       permissions: decode.permissions || {},
-      createdBy: decode.createdBy || null
+      createdBy: decode.createdBy || null,
     };
-     next()
- } catch (error) {
-  console.log("error",error)
-    return res.status(500).json({
-        message:" Authenticate Error",
-        success:false
-    })
- }
 
-}
+    console.log("Authenticated User:", req.user);
+
+    next();
+  } catch (error) {
+    console.log("Auth Error:", error.message);
+
+    return res.status(401).json({
+      message: "Invalid or expired token",
+      success: false,
+    });
+  }
+};

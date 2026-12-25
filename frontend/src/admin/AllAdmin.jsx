@@ -59,11 +59,14 @@ const AllAdmin = () => {
 
   const fetchAllAdmin = async () => {
     try {
+      console.log("all admin dekho - hello")
       const res = await axios.get(`${ADMIN_API}/all`, {
         withCredentials: true,
       });
       setAdmins(res?.data?.data || []);
+     console.log("all admin dekho",res.data)
     } catch (error) {
+      console.log("error fetch all admin",error.message)
       toast.error(error.response?.data?.message || "Failed to fetch admins");
     }
   };
